@@ -23,7 +23,6 @@ define behavior for ZC_ATTEnrollment alias Enrollment
   use update;
   use delete;
   use association _Course;
-  use association _Student;
 }
 
 define behavior for ZC_ATTAttendance alias Attendance
@@ -31,8 +30,6 @@ define behavior for ZC_ATTAttendance alias Attendance
   use update;
   use delete;
   use association _Session;
-  use association _Course;
-  use association _Student;
 }
 
 

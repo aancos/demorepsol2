@@ -36,6 +36,8 @@ El repositorio está preparado para importarse mediante **abapGit** en el paquet
 - `src/*.srvd.*`: service definition.
 - `docs/`: modelo, reglas y procedimiento de creación en ADT.
 
+La matriz revisada de composiciones, parents, locks y autorizaciones está en [docs/behavior-associations.md](docs/behavior-associations.md).
+
 ## Orden de creación en ADT
 
 1. En abapGit, enlaza `https://github.com/aancos/demorepsol2.git` con el paquete `ZATTENDANCE` y una orden Workbench.

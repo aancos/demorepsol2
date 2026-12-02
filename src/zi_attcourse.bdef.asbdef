@@ -72,7 +72,6 @@ etag master LocalLastChangedAt
   update;
   delete;
   association _Course;
-  association _Student;
   field ( numbering : managed, readonly ) EnrollmentUUID;
   field ( readonly ) CourseUUID, StudentName, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
   field ( mandatory ) StudentUUID, EnrollmentDate, Status;
@@ -101,7 +100,6 @@ etag master LocalLastChangedAt
   delete;
   association _Session;
   association _Course;
-  association _Student;
   field ( numbering : managed, readonly ) AttendanceUUID;
   field ( readonly ) SessionUUID, CourseUUID, StudentName, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
   field ( mandatory ) StudentUUID, AttendanceStatus;
