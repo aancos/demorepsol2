@@ -1,36 +1,43 @@
 projection;
 strict ( 2 );
+use draft;
 
 define behavior for ZC_ATTCourse alias Course
+use etag
 {
   use create;
   use update;
   use delete;
-  use association _Sessions { create; }
-  use association _Enrollments { create; }
+  use association _Sessions { create; with draft; }
+  use association _Enrollments { create; with draft; }
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
 }
 
 define behavior for ZC_ATTSession alias Session
 {
   use update;
   use delete;
-  use association _Course;
-  use association _Attendances { create; }
+  use association _Course { with draft; }
+  use association _Attendances { create; with draft; }
 }
 
 define behavior for ZC_ATTEnrollment alias Enrollment
 {
   use update;
   use delete;
-  use association _Course;
+  use association _Course { with draft; }
 }
 
 define behavior for ZC_ATTAttendance alias Attendance
 {
   use update;
   use delete;
-  use association _Session;
-  use association _Course;
+  use association _Session { with draft; }
+  use association _Course { with draft; }
 }
 
 

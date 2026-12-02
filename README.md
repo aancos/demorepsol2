@@ -19,6 +19,7 @@ Proyecto base para una aplicación de control de asistencia construida con **ABA
 - SAP Gateway en modalidad **embedded**.
 - Paquete con language version **ABAP for Cloud Development**.
 - RAP managed con persistencia propia.
+- Business objects draft-enabled para edición y creación con Fiori Elements OData V4.
 - Publicación mediante un service binding OData V4 UI.
 - Identificadores UUID asignados por RAP con `numbering : managed`.
 - Namespace provisional `ZATT_*`.
@@ -29,6 +30,7 @@ El repositorio está preparado para importarse mediante **abapGit** en el paquet
 
 - `.abapgit.xml`: configuración de serialización de abapGit.
 - `src/*.tabl.xml`: tablas transparentes serializadas.
+- `src/*_d.tabl.xml`: tablas draft de los business objects.
 - `src/*.ddls.*`: CDS interface views y projection views.
 - `src/*.ddlx.*`: metadata extensions.
 - `src/*.bdef.*`: behavior definitions y projections.

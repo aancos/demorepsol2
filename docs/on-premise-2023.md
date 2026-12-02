@@ -54,7 +54,7 @@ La activación en calidad o producción es una tarea de Basis y debe seguir el p
 
 ## Compatibilidad funcional pendiente
 
-- El MVP no está draft-enabled. OData V4 está soportado, pero SAP recomienda draft para el soporte completo de una UI Fiori Elements transaccional.
+- Los BO están draft-enabled para soportar creación y edición desde Fiori Elements OData V4.
 - Faltan validaciones RAP para estados, fechas, matrícula previa y duplicados.
 - Los BO declaran autorización global permisiva para cumplir `strict ( 2 )`; faltan DCL y la autorización productiva por profesor o administrador.
 - Debe obtenerse del service binding el identificador real del service group antes de publicarlo en `/IWFND/V4_ADMIN`.

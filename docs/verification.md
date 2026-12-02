@@ -7,9 +7,11 @@
 3. Ejecuta **Pull** y activa el conjunto de objetos importados.
 4. Ejecuta **Run As > ABAP Test Cockpit** sobre el paquete, usando la variante clean core acordada.
 5. Comprueba en el service binding que todas las entidades publicadas tienen entity set.
-6. Abre el preview de Fiori Elements y prueba create, update y delete.
-7. Tras el transporte, publica el service group en `/IWFND/V4_ADMIN` usando el alias local del Gateway embedded.
-8. Verifica `$metadata` mediante **Service Test** y repite la prueba CRUD desde Fiori Launchpad.
+6. Comprueba en `$metadata` que `Courses` y `Students` contienen las anotaciones draft y capacidades de inserción.
+7. Abre el preview de Fiori Elements y prueba create, edit, save y delete en cursos y alumnos.
+8. Desde el object page de un curso crea una sesión y una matrícula; desde una sesión crea una asistencia.
+9. Tras el transporte, publica el service group en `/IWFND/V4_ADMIN` usando el alias local del Gateway embedded.
+10. Verifica `$metadata` mediante **Service Test** y repite la prueba CRUD desde Fiori Launchpad.
 
 ## Casos funcionales mínimos
 

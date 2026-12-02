@@ -1,17 +1,24 @@
 managed implementation in class zbp_i_attcourse unique;
 strict ( 2 );
+with draft;
 
 define behavior for ZI_ATTCourse alias Course
 persistent table zatt_course
-lock master
+draft table zatt_course_d
+lock master total etag LastChangedAt
 authorization master ( global )
 etag master LocalLastChangedAt
 {
   create;
   update;
   delete;
-  association _Sessions { create; }
-  association _Enrollments { create; }
+  association _Sessions { create; with draft; }
+  association _Enrollments { create; with draft; }
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
   field ( numbering : managed, readonly ) CourseUUID;
   field ( readonly ) LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
   field ( mandatory ) CourseCode, Title, StartDate, EndDate;
@@ -35,14 +42,15 @@ etag master LocalLastChangedAt
 
 define behavior for ZI_ATTSession alias Session
 persistent table zatt_session
+draft table zatt_session_d
 lock dependent by _Course
 authorization dependent by _Course
 etag master LocalLastChangedAt
 {
   update;
   delete;
-  association _Course;
-  association _Attendances { create; }
+  association _Course { with draft; }
+  association _Attendances { create; with draft; }
   field ( numbering : managed, readonly ) SessionUUID;
   field ( readonly ) CourseUUID, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
   field ( mandatory ) SessionDate, StartTime;
@@ -65,13 +73,14 @@ etag master LocalLastChangedAt
 
 define behavior for ZI_ATTEnrollment alias Enrollment
 persistent table zatt_enroll
+draft table zatt_enroll_d
 lock dependent by _Course
 authorization dependent by _Course
 etag master LocalLastChangedAt
 {
   update;
   delete;
-  association _Course;
+  association _Course { with draft; }
   field ( numbering : managed, readonly ) EnrollmentUUID;
   field ( readonly ) CourseUUID, StudentName, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
   field ( mandatory ) StudentUUID, EnrollmentDate, Status;
@@ -92,14 +101,15 @@ etag master LocalLastChangedAt
 
 define behavior for ZI_ATTAttendance alias Attendance
 persistent table zatt_attend
+draft table zatt_attend_d
 lock dependent by _Course
 authorization dependent by _Course
 etag master LocalLastChangedAt
 {
   update;
   delete;
-  association _Session;
-  association _Course;
+  association _Session { with draft; }
+  association _Course { with draft; }
   field ( numbering : managed, readonly ) AttendanceUUID;
   field ( readonly ) SessionUUID, CourseUUID, StudentName, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
   field ( mandatory ) StudentUUID, AttendanceStatus;
