@@ -11,7 +11,7 @@
 | `Enrollment` | `_Course` | Parent | Lock y autorización dependientes; navegación al parent |
 | `Enrollment` | `_Student` | Asociación de lectura | No se declara en el behavior |
 | `Attendance` | `_Session` | Parent | Navegación al parent de composición |
-| `Attendance` | `_Course` | Asociación técnica al root | Lock y autorización dependientes; no se proyecta como operación |
+| `Attendance` | `_Course` | Asociación técnica al root | Lock y autorización dependientes; debe proyectarse por ser la relación al master |
 | `Attendance` | `_Student` | Asociación de lectura | No se declara en el behavior |
 
 `Attendance._Course` deriva `CourseUUID` desde `_Session`. No existe una columna duplicada de curso en `zatt_attend`.
@@ -37,7 +37,7 @@ La autorización global permisiva solo permite activar y probar el MVP. Debe sus
 - `Course` reutiliza CRUD y create-by-association para sesiones y matrículas.
 - `Session` reutiliza update/delete, navegación al parent y create-by-association para asistencias.
 - `Enrollment` reutiliza update/delete y navegación al parent.
-- `Attendance` reutiliza update/delete y navegación al parent `_Session`.
+- `Attendance` reutiliza update/delete, navegación al parent `_Session` y la relación `_Course` exigida para proyectar lock/autorización.
 - `Student` reutiliza CRUD.
 
-Las asociaciones `_Student` y la asociación técnica `Attendance._Course` permanecen disponibles donde corresponde en CDS, pero no se publican como operaciones del behavior projection.
+Las asociaciones `_Student` permanecen disponibles en CDS como navegación de lectura, pero no se publican como operaciones del behavior projection. La asociación técnica `Attendance._Course` sí debe estar en la CDS projection y en el behavior projection porque define la relación con el lock y authorization master.
