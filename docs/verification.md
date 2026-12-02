@@ -7,7 +7,8 @@
 3. Ejecuta **Run As > ABAP Test Cockpit** sobre el paquete, usando la variante clean core acordada.
 4. Comprueba en el service binding que todas las entidades publicadas tienen entity set.
 5. Abre el preview de Fiori Elements y prueba create, update y delete.
-6. Tras el transporte, repite la prueba en el sistema destino con la activación Gateway correspondiente.
+6. Tras el transporte, publica el service group en `/IWFND/V4_ADMIN` usando el alias local del Gateway embedded.
+7. Verifica `$metadata` mediante **Service Test** y repite la prueba CRUD desde Fiori Launchpad.
 
 ## Casos funcionales mínimos
 

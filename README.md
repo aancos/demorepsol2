@@ -16,6 +16,7 @@ Proyecto base para una aplicación de control de asistencia construida con **ABA
 - SAP S/4HANA 2023 on-premise SP04 (08/2025).
 - ABAP Platform 2023 SP04.
 - SAP Fiori Front-End Server 2023 SP04.
+- SAP Gateway en modalidad **embedded**.
 - Paquete con language version **ABAP for Cloud Development**.
 - RAP managed con persistencia propia.
 - Publicación mediante un service binding OData V4 UI.
@@ -42,7 +43,7 @@ Antes de importar, adapta los nombres al namespace y paquete reales. El service 
 6. Crea y activa `ZUI_ATTENDANCE` y las metadata extensions.
 7. Crea un service binding **OData V4 - UI** para `ZUI_ATTENDANCE`, actívalo y publícalo en desarrollo.
 8. Abre el preview de `Courses`, `Students` o `Attendances`.
-9. Sigue [docs/on-premise-2023.md](docs/on-premise-2023.md) para transportar y activar el servicio en calidad o producción.
+9. Sigue [docs/on-premise-2023.md](docs/on-premise-2023.md) para transportar y activar el servicio en el Gateway embedded de calidad o producción.
 
 ## Validación
 
