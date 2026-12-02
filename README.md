@@ -33,6 +33,7 @@ El repositorio está preparado para importarse mediante **abapGit** en el paquet
 - `src/*.ddlx.*`: metadata extensions.
 - `src/*.bdef.*`: behavior definitions y projections.
 - `src/*.clas.*`: behavior pool classes.
+- `ZCL_ATT_DATA_GENERATOR`: clase ejecutable para crear datos de demostración idempotentes.
 - `src/*.srvd.*`: service definition.
 - `docs/`: modelo, reglas y procedimiento de creación en ADT.
 
@@ -45,9 +46,10 @@ La matriz revisada de composiciones, parents, locks y autorizaciones está en [d
 3. Ejecuta **Pull**, revisa la lista de objetos y confirma la importación.
 4. Activa los objetos importados y corrige cualquier error dependiente de la configuración local mediante ADT.
 5. Ejecuta ATC con la variante clean core acordada.
-6. Crea desde ADT un service binding **OData V4 - UI** para `ZUI_ATTENDANCE`, actívalo y publícalo en desarrollo.
-7. Abre el preview de `Courses`, `Students` o `Attendances`.
-8. Sigue [docs/on-premise-2023.md](docs/on-premise-2023.md) para transportar y activar el servicio en el Gateway embedded de calidad o producción.
+6. Ejecuta `ZCL_ATT_DATA_GENERATOR` con **Run As > ABAP Application (Console)** para cargar datos de prueba.
+7. Crea desde ADT un service binding **OData V4 - UI** para `ZUI_ATTENDANCE`, actívalo y publícalo en desarrollo.
+8. Abre el preview de `Courses` o `Students`. La creación de sesiones, matrículas y asistencias se realiza desde las tablas de composición del object page.
+9. Sigue [docs/on-premise-2023.md](docs/on-premise-2023.md) para transportar y activar el servicio en el Gateway embedded de calidad o producción.
 
 ## Validación
 
