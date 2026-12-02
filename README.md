@@ -1,6 +1,6 @@
 # Control de asistencia con SAP RAP
 
-Proyecto base para una aplicación de control de asistencia construida con **ABAP Cloud**, **RAP managed**, **OData V4** y **SAP Fiori Elements**.
+Proyecto base para una aplicación de control de asistencia construida con **ABAP Cloud**, **RAP managed**, **OData V4** y **SAP Fiori Elements**, adaptada para **SAP S/4HANA 2023 on-premise SP04 (08/2025)** sobre **ABAP Platform 2023 SP04**.
 
 ## Alcance funcional
 
@@ -11,9 +11,12 @@ Proyecto base para una aplicación de control de asistencia construida con **ABA
 - Registro de asistencia por sesión: presente, ausente o retraso.
 - Navegación jerárquica curso → sesiones → asistencias y curso → matrículas.
 
-## Supuestos técnicos
+## Plataforma objetivo
 
-- SAP BTP ABAP Environment o un sistema compatible con ABAP Cloud.
+- SAP S/4HANA 2023 on-premise SP04 (08/2025).
+- ABAP Platform 2023 SP04.
+- SAP Fiori Front-End Server 2023 SP04.
+- Paquete con language version **ABAP for Cloud Development**.
 - RAP managed con persistencia propia.
 - Publicación mediante un service binding OData V4 UI.
 - Identificadores UUID asignados por RAP con `numbering : managed`.
@@ -30,15 +33,16 @@ Antes de importar, adapta los nombres al namespace y paquete reales. El service 
 
 ## Orden de creación en ADT
 
-1. Crea un paquete ABAP Cloud y una orden de transporte.
+1. Crea un paquete en el software component adecuado, asigna la language version **ABAP for Cloud Development** y vincúlalo a una orden de transporte.
 2. Crea y activa las tablas de `src/tables`.
 3. Crea y activa las vistas `ZI_*` de `src/cds`.
 4. Crea y activa los behavior definitions `ZI_*`.
    Usa la quick fix de ADT para generar las behavior pool classes vacías `ZBP_I_ATTCOURSE` y `ZBP_I_ATTSTUDENT`.
 5. Crea y activa las proyecciones `ZC_*` y sus behavior projections.
 6. Crea y activa `ZUI_ATTENDANCE` y las metadata extensions.
-7. Crea un service binding **OData V4 - UI** para `ZUI_ATTENDANCE` y publícalo.
+7. Crea un service binding **OData V4 - UI** para `ZUI_ATTENDANCE`, actívalo y publícalo en desarrollo.
 8. Abre el preview de `Courses`, `Students` o `Attendances`.
+9. Sigue [docs/on-premise-2023.md](docs/on-premise-2023.md) para transportar y activar el servicio en calidad o producción.
 
 ## Validación
 

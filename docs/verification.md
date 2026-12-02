@@ -2,10 +2,12 @@
 
 ## Comprobaciones técnicas
 
-1. Activa cada objeto respetando el orden indicado en el `README.md`.
-2. Ejecuta **Run As > ABAP Test Cockpit** sobre el paquete.
-3. Comprueba en el service binding que todas las entidades publicadas tienen entity set.
-4. Abre el preview de Fiori Elements y prueba create, update y delete.
+1. Confirma que el paquete usa **ABAP for Cloud Development**.
+2. Activa cada objeto respetando el orden indicado en el `README.md`.
+3. Ejecuta **Run As > ABAP Test Cockpit** sobre el paquete, usando la variante clean core acordada.
+4. Comprueba en el service binding que todas las entidades publicadas tienen entity set.
+5. Abre el preview de Fiori Elements y prueba create, update y delete.
+6. Tras el transporte, repite la prueba en el sistema destino con la activación Gateway correspondiente.
 
 ## Casos funcionales mínimos
 
