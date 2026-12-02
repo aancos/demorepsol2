@@ -1,0 +1,116 @@
+managed implementation in class zbp_i_attcourse unique;
+strict ( 2 );
+
+define behavior for ZI_ATTCourse alias Course
+persistent table zatt_course
+lock master
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+  association _Sessions { create; }
+  association _Enrollments { create; }
+  field ( numbering : managed, readonly ) CourseUUID;
+  field ( readonly ) LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) CourseCode, Title, StartDate, EndDate;
+  mapping for zatt_course
+  {
+    CourseUUID = course_uuid;
+    CourseCode = course_code;
+    Title = title;
+    Description = description;
+    StartDate = start_date;
+    EndDate = end_date;
+    Instructor = instructor;
+    MaxParticipants = max_participants;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+}
+
+define behavior for ZI_ATTSession alias Session
+persistent table zatt_session
+lock dependent by _Course
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+  association _Course;
+  association _Attendances { create; }
+  field ( numbering : managed, readonly ) SessionUUID;
+  field ( readonly ) CourseUUID, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) SessionDate, StartTime;
+  mapping for zatt_session
+  {
+    SessionUUID = session_uuid;
+    CourseUUID = course_uuid;
+    SessionDate = session_date;
+    StartTime = start_time;
+    EndTime = end_time;
+    Topic = topic;
+    Room = room;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+}
+
+define behavior for ZI_ATTEnrollment alias Enrollment
+persistent table zatt_enroll
+lock dependent by _Course
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+  association _Course;
+  association _Student;
+  field ( numbering : managed, readonly ) EnrollmentUUID;
+  field ( readonly ) CourseUUID, StudentName, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) StudentUUID, EnrollmentDate, Status;
+  mapping for zatt_enroll
+  {
+    EnrollmentUUID = enrollment_uuid;
+    CourseUUID = course_uuid;
+    StudentUUID = student_uuid;
+    EnrollmentDate = enrollment_date;
+    Status = status;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+}
+
+define behavior for ZI_ATTAttendance alias Attendance
+persistent table zatt_attend
+lock dependent by _Session
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+  association _Session;
+  association _Student;
+  field ( numbering : managed, readonly ) AttendanceUUID;
+  field ( readonly ) SessionUUID, StudentName, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) StudentUUID, AttendanceStatus;
+  mapping for zatt_attend
+  {
+    AttendanceUUID = attendance_uuid;
+    SessionUUID = session_uuid;
+    StudentUUID = student_uuid;
+    AttendanceStatus = attendance_status;
+    Remarks = remarks;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+}
