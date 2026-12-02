@@ -94,15 +94,16 @@ etag master LocalLastChangedAt
 define behavior for ZI_ATTAttendance alias Attendance
 persistent table zatt_attend
 lock dependent by _Session
-authorization dependent by _Session
+authorization dependent by _Course
 etag master LocalLastChangedAt
 {
   update;
   delete;
   association _Session;
+  association _Course;
   association _Student;
   field ( numbering : managed, readonly ) AttendanceUUID;
-  field ( readonly ) SessionUUID, StudentName, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( readonly ) SessionUUID, CourseUUID, StudentName, LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
   field ( mandatory ) StudentUUID, AttendanceStatus;
   mapping for zatt_attend
   {

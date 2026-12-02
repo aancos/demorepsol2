@@ -31,6 +31,7 @@ define behavior for ZC_ATTAttendance alias Attendance
   use update;
   use delete;
   use association _Session;
+  use association _Course;
   use association _Student;
 }
 
