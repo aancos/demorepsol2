@@ -1,0 +1,10 @@
+@EndUserText.label: 'Attendance Management UI Service'
+define service ZUI_ATTENDANCE {
+  expose ZC_ATTCourse as Courses;
+  expose ZC_ATTSession as Sessions;
+  expose ZC_ATTEnrollment as Enrollments;
+  expose ZC_ATTAttendance as Attendances;
+  expose ZC_ATTStudent as Students;
+}
+
+

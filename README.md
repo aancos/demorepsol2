@@ -23,27 +23,29 @@ Proyecto base para una aplicación de control de asistencia construida con **ABA
 - Identificadores UUID asignados por RAP con `numbering : managed`.
 - Namespace provisional `ZATT_*`.
 
-Antes de importar, adapta los nombres al namespace y paquete reales. El service binding es un objeto de repositorio que se crea desde ADT y no se representa como código fuente en este proyecto.
+El repositorio está preparado para importarse mediante **abapGit** en el paquete `ZATTENDANCE`. Los nombres de los objetos usan el namespace provisional `ZATT_*`. El service binding OData V4 UI se crea posteriormente desde ADT porque su publicación y activación dependen del sistema.
 
 ## Estructura
 
-- `src/tables/`: definiciones de tablas transparentes.
-- `src/cds/`: vistas de interfaz, proyección, metadata extension y servicio.
-- `src/behavior/`: behavior definitions.
+- `.abapgit.xml`: configuración de serialización de abapGit.
+- `src/*.tabl.xml`: tablas transparentes serializadas.
+- `src/*.ddls.*`: CDS interface views y projection views.
+- `src/*.ddlx.*`: metadata extensions.
+- `src/*.bdef.*`: behavior definitions y projections.
+- `src/*.clas.*`: behavior pool classes.
+- `src/*.srvd.*`: service definition.
 - `docs/`: modelo, reglas y procedimiento de creación en ADT.
 
 ## Orden de creación en ADT
 
-1. Crea un paquete en el software component adecuado, asigna la language version **ABAP for Cloud Development** y vincúlalo a una orden de transporte.
-2. Crea y activa las tablas de `src/tables`.
-3. Crea y activa las vistas `ZI_*` de `src/cds`.
-4. Crea y activa los behavior definitions `ZI_*`.
-   Usa la quick fix de ADT para generar las behavior pool classes vacías `ZBP_I_ATTCOURSE` y `ZBP_I_ATTSTUDENT`.
-5. Crea y activa las proyecciones `ZC_*` y sus behavior projections.
-6. Crea y activa `ZUI_ATTENDANCE` y las metadata extensions.
-7. Crea un service binding **OData V4 - UI** para `ZUI_ATTENDANCE`, actívalo y publícalo en desarrollo.
-8. Abre el preview de `Courses`, `Students` o `Attendances`.
-9. Sigue [docs/on-premise-2023.md](docs/on-premise-2023.md) para transportar y activar el servicio en el Gateway embedded de calidad o producción.
+1. En abapGit, enlaza `https://github.com/aancos/demorepsol2.git` con el paquete `ZATTENDANCE` y una orden Workbench.
+2. Ejecuta **Refresh**: el aviso `Cannot find .abapgit.xml` debe desaparecer.
+3. Ejecuta **Pull**, revisa la lista de objetos y confirma la importación.
+4. Activa los objetos importados y corrige cualquier error dependiente de la configuración local mediante ADT.
+5. Ejecuta ATC con la variante clean core acordada.
+6. Crea desde ADT un service binding **OData V4 - UI** para `ZUI_ATTENDANCE`, actívalo y publícalo en desarrollo.
+7. Abre el preview de `Courses`, `Students` o `Attendances`.
+8. Sigue [docs/on-premise-2023.md](docs/on-premise-2023.md) para transportar y activar el servicio en el Gateway embedded de calidad o producción.
 
 ## Validación
 

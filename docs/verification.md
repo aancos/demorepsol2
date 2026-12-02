@@ -2,13 +2,14 @@
 
 ## Comprobaciones técnicas
 
-1. Confirma que el paquete usa **ABAP for Cloud Development**.
-2. Activa cada objeto respetando el orden indicado en el `README.md`.
-3. Ejecuta **Run As > ABAP Test Cockpit** sobre el paquete, usando la variante clean core acordada.
-4. Comprueba en el service binding que todas las entidades publicadas tienen entity set.
-5. Abre el preview de Fiori Elements y prueba create, update y delete.
-6. Tras el transporte, publica el service group en `/IWFND/V4_ADMIN` usando el alias local del Gateway embedded.
-7. Verifica `$metadata` mediante **Service Test** y repite la prueba CRUD desde Fiori Launchpad.
+1. Confirma que abapGit reconoce `.abapgit.xml` y ya no muestra `Cannot find .abapgit.xml`.
+2. Confirma que el paquete usa **ABAP for Cloud Development**.
+3. Ejecuta **Pull** y activa el conjunto de objetos importados.
+4. Ejecuta **Run As > ABAP Test Cockpit** sobre el paquete, usando la variante clean core acordada.
+5. Comprueba en el service binding que todas las entidades publicadas tienen entity set.
+6. Abre el preview de Fiori Elements y prueba create, update y delete.
+7. Tras el transporte, publica el service group en `/IWFND/V4_ADMIN` usando el alias local del Gateway embedded.
+8. Verifica `$metadata` mediante **Service Test** y repite la prueba CRUD desde Fiori Launchpad.
 
 ## Casos funcionales mínimos
 
