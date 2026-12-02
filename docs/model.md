@@ -28,6 +28,6 @@ Course 1 ── * Session 1 ── * Attendance * ── 1 Student
 
 - Limitar la ayuda de valores de alumnos de asistencia a alumnos matriculados en el curso.
 - Impedir asistencia fuera del intervalo de fechas del curso.
-- Añadir autorizaciones DCL según los roles docentes y administrativos del cliente.
+- Sustituir la autorización global permisiva del MVP y añadir DCL según los roles docentes y administrativos del cliente.
 - Validar duplicados de matrícula y asistencia en el behavior pool.
 - Calcular el porcentaje de asistencia por matrícula.

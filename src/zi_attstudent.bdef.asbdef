@@ -4,6 +4,7 @@ strict ( 2 );
 define behavior for ZI_ATTStudent alias Student
 persistent table zatt_student
 lock master
+authorization master ( global )
 etag master LocalLastChangedAt
 {
   create;

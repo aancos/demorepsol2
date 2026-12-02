@@ -4,6 +4,7 @@ strict ( 2 );
 define behavior for ZI_ATTCourse alias Course
 persistent table zatt_course
 lock master
+authorization master ( global )
 etag master LocalLastChangedAt
 {
   create;
@@ -35,6 +36,7 @@ etag master LocalLastChangedAt
 define behavior for ZI_ATTSession alias Session
 persistent table zatt_session
 lock dependent by _Course
+authorization dependent by _Course
 etag master LocalLastChangedAt
 {
   update;
@@ -64,6 +66,7 @@ etag master LocalLastChangedAt
 define behavior for ZI_ATTEnrollment alias Enrollment
 persistent table zatt_enroll
 lock dependent by _Course
+authorization dependent by _Course
 etag master LocalLastChangedAt
 {
   update;
@@ -91,6 +94,7 @@ etag master LocalLastChangedAt
 define behavior for ZI_ATTAttendance alias Attendance
 persistent table zatt_attend
 lock dependent by _Session
+authorization dependent by _Session
 etag master LocalLastChangedAt
 {
   update;
