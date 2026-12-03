@@ -57,6 +57,36 @@ La matriz revisada de composiciones, parents, locks y autorizaciones está en [d
 
 Este repositorio no incluye un compilador ABAP ni conexión a un sistema SAP, por lo que la validación sintáctica final debe realizarse con **Activate** y **ABAP Test Cockpit** en ADT. Consulta [docs/verification.md](docs/verification.md).
 
+## Aplicación SAPUI5 para BAS
+
+El directorio `ui/` contiene una aplicación Fiori Elements OData V4 para gestionar cursos y navegar a sus sesiones, matrículas y asistencias.
+
+Configuración incluida:
+
+- Destino BAS: `S4D_Antonio`.
+- Mandante: `100`.
+- Binding OData V4 UI: `ZUI_ATTENDANCE`, versión `0001`.
+- Repositorio UI5 ABAP: `ZATTENDANCE`.
+- Paquete: `ZATTENDANCE`.
+- Orden: `S4DK900499`.
+- Component ID: `zrepsol.attendance`.
+
+En BAS:
+
+```bash
+cd ui
+npm install
+npm start
+```
+
+Para desplegar la aplicación en el repositorio UI5 de S/4HANA:
+
+```bash
+npm run deploy
+```
+
+El intent previsto para Fiori Launchpad es `#Attendance-display`.
+
 ## Siguiente incremento recomendado
 
 Implementar validaciones RAP para fechas, estados permitidos, matrícula previa y duplicados, además de un informe agregado de porcentaje de asistencia. Se dejan explícitamente fuera del MVP para que el esqueleto pueda activarse antes de introducir lógica dependiente del release.

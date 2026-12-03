@@ -1,0 +1,137 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "zrepsol.attendance",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "1.0.0" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_attendance/srvd/sap/zui_attendance/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "Attendance-display": {
+          "semanticObject": "Attendance",
+          "action": "display",
+          "title": "{{appTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": { "icon": "sap-icon://attendance" },
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": false }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.fe.templates": {},
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "zrepsol.attendance.i18n.i18n" }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "synchronizationMode": "None",
+          "groupId": "$auto",
+          "updateGroupId": "$auto"
+        }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "CoursesList",
+          "target": "CoursesList"
+        },
+        {
+          "pattern": "Courses({key}):?query:",
+          "name": "CourseObjectPage",
+          "target": "CourseObjectPage"
+        },
+        {
+          "pattern": "Courses({key})/_Sessions({key2}):?query:",
+          "name": "SessionObjectPage",
+          "target": "SessionObjectPage"
+        }
+      ],
+      "targets": {
+        "CoursesList": {
+          "type": "Component",
+          "id": "CoursesList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Courses",
+              "variantManagement": "Page",
+              "navigation": {
+                "Courses": {
+                  "detail": { "route": "CourseObjectPage" }
+                }
+              }
+            }
+          }
+        },
+        "CourseObjectPage": {
+          "type": "Component",
+          "id": "CourseObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Courses",
+              "editableHeaderContent": false,
+              "navigation": {
+                "_Sessions": {
+                  "detail": { "route": "SessionObjectPage" }
+                }
+              }
+            }
+          }
+        },
+        "SessionObjectPage": {
+          "type": "Component",
+          "id": "SessionObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Sessions",
+              "editableHeaderContent": false
+            }
+          }
+        }
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}
