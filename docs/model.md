@@ -26,6 +26,8 @@ Course 1 ── * Session 1 ── * Attendance * ── 1 Student
 
 ## Reglas que debe completar la implementación productiva
 
+- La creación o modificación de un curso exige `CourseCode`, `Title`, `StartDate` y `EndDate`.
+- `EndDate` no puede ser anterior a `StartDate`; la validación RAP rechaza la activación del draft.
 - Limitar la ayuda de valores de alumnos de asistencia a alumnos matriculados en el curso.
 - Impedir asistencia fuera del intervalo de fechas del curso.
 - Sustituir la autorización global permisiva del MVP y añadir DCL según los roles docentes y administrativos del cliente.

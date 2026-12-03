@@ -16,11 +16,13 @@
 ## Casos funcionales mínimos
 
 1. Crear un curso con fechas válidas.
-2. Crear un alumno.
-3. Matricular el alumno y comprobar la navegación desde el curso.
-4. Crear una sesión para el curso.
-5. Registrar al alumno como `P` en la sesión y comprobar la navegación de la sesión a la asistencia.
-6. Cambiar el estado a `A`, guardar y confirmar que el cambio persiste.
+2. Intentar guardar un curso sin código, título o fechas y comprobar que Fiori marca cada campo vacío.
+3. Intentar guardar un curso cuya fecha final sea anterior a la inicial y comprobar que la activación del draft es rechazada.
+4. Crear un alumno.
+5. Matricular el alumno y comprobar la navegación desde el curso.
+6. Crear una sesión para el curso.
+7. Registrar al alumno como `P` en la sesión y comprobar la navegación de la sesión a la asistencia.
+8. Cambiar el estado a `A`, guardar y confirmar que el cambio persiste.
 
 ## Pendiente de comprobación
 
